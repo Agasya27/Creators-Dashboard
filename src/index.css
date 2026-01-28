@@ -1,0 +1,415 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Light theme - Clean white professional look */
+    --background: 0 0% 98%;
+    --foreground: 220 13% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 13% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 15%;
+
+    --primary: 210 100% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 13% 15%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 220 14% 96%;
+    --accent-foreground: 220 13% 15%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 220 13% 90%;
+    --input: 220 13% 90%;
+    --ring: 210 100% 45%;
+
+    --radius: 0.375rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 13% 15%;
+    --sidebar-primary: 210 100% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 96%;
+    --sidebar-accent-foreground: 220 13% 15%;
+    --sidebar-border: 220 13% 90%;
+    --sidebar-ring: 210 100% 45%;
+
+    --chart-line: 210 100% 45%;
+    --chart-area: 210 100% 45%;
+  }
+
+  .dark {
+    /* Dark theme - YouTube Studio / Stripe Dashboard inspired */
+    --background: 220 13% 10%;
+    --foreground: 210 11% 93%;
+
+    --card: 220 13% 13%;
+    --card-foreground: 210 11% 93%;
+
+    --popover: 220 13% 13%;
+    --popover-foreground: 210 11% 93%;
+
+    --primary: 210 100% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 13% 18%;
+    --secondary-foreground: 210 11% 93%;
+
+    --muted: 220 13% 18%;
+    --muted-foreground: 215 13% 55%;
+
+    --accent: 220 13% 20%;
+    --accent-foreground: 210 11% 93%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 220 13% 20%;
+    --input: 220 13% 18%;
+    --ring: 210 100% 52%;
+
+    --sidebar-background: 220 13% 8%;
+    --sidebar-foreground: 210 11% 93%;
+    --sidebar-primary: 210 100% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 13% 15%;
+    --sidebar-accent-foreground: 210 11% 93%;
+    --sidebar-border: 220 13% 18%;
+    --sidebar-ring: 210 100% 52%;
+
+    --chart-line: 210 100% 52%;
+    --chart-area: 210 100% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+@layer components {
+  .metric-card {
+    @apply bg-card border border-border rounded-md p-4;
+  }
+
+  .metric-card:hover {
+    @apply bg-accent/50;
+  }
+
+  .video-card {
+    @apply bg-card border border-border rounded-md overflow-hidden;
+  }
+
+  .video-card:hover {
+    @apply bg-accent/50;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-md text-muted-foreground text-sm cursor-pointer;
+  }
+
+  .sidebar-item:hover {
+    @apply bg-sidebar-accent text-sidebar-foreground;
+  }
+
+  .sidebar-item.active {
+    @apply bg-sidebar-accent text-sidebar-foreground font-medium;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm font-medium;
+  }
+
+  .btn-primary:hover {
+    @apply opacity-90;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground px-4 py-2 rounded-md text-sm font-medium border border-border;
+  }
+
+  .btn-secondary:hover {
+    @apply bg-accent;
+  }
+
+  .input-field {
+    @apply bg-input border border-border rounded-md px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring focus:border-ring;
+  }
+
+  .stepper-step {
+    @apply flex items-center justify-center w-7 h-7 rounded-full border-2 text-xs font-medium;
+  }
+
+  .stepper-step.completed {
+    @apply bg-primary border-primary text-primary-foreground;
+  }
+
+  .stepper-step.active {
+    @apply border-primary text-primary;
+  }
+
+  .stepper-step.inactive {
+    @apply border-border text-muted-foreground;
+  }
+
+  .stepper-line {
+    @apply flex-1 h-px mx-3 bg-border;
+  }
+
+  .stepper-line.completed {
+    @apply bg-primary;
+  }
+
+  .tab-item {
+    @apply px-4 py-2 text-muted-foreground text-sm font-medium border-b-2 border-transparent;
+  }
+
+  .tab-item:hover {
+    @apply text-foreground;
+  }
+
+  .tab-item.active {
+    @apply text-foreground border-primary;
+  }
+
+  .badge-success {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-success/15 text-success;
+  }
+
+  .badge-warning {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-warning/15 text-warning;
+  }
+
+  .badge-draft {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-muted text-muted-foreground;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
+
+/* Page transition animations */
+.page-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
+}
+
+/* Fade in animation */
+.animate-fade-in {
+  animation: fadeIn 200ms ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hover transitions for interactive elements */
+.hover-lift {
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Smooth transitions for cards and buttons */
+.transition-smooth {
+  transition: all 150ms ease;
+}
+
+/* Count up animation helper */
+.count-up {
+  display: inline-block;
+}
+
+/* Chart line animation - left to right */
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawLine 1s ease-out forwards;
+}
+
+/* Chart area fade in */
+@keyframes fadeInArea {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.2;
+  }
+}
+
+.animate-area {
+  animation: fadeInArea 0.8s ease-out 0.3s forwards;
+  opacity: 0;
+}
+
+/* Bar animation - bottom to top */
+@keyframes growBar {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.animate-bar {
+  transform-origin: bottom;
+  animation: growBar 0.4s ease-out forwards;
+}
+
+/* Staggered bar animation */
+.animate-bar-stagger {
+  transform-origin: bottom;
+  transform: scaleY(0);
+  animation: growBar 0.3s ease-out forwards;
+}
+
+/* Modal animations */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-backdrop {
+  animation: modalFadeIn 150ms ease-out forwards;
+}
+
+.animate-modal-content {
+  animation: modalSlideIn 200ms ease-out forwards;
+}
+
+/* Table row hover */
+.table-row-hover {
+  transition: background-color 150ms ease;
+}
+
+.table-row-hover:hover {
+  background-color: hsl(var(--accent) / 0.5);
+}
+
+/* Icon button hover */
+.icon-btn {
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.icon-btn:hover {
+  background-color: hsl(var(--accent));
+  color: hsl(var(--foreground));
+}
+
+/* Card hover enhancement */
+.card-hover {
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 200ms ease;
+}
+
+.card-hover:hover {
+  background-color: hsl(var(--accent) / 0.5);
+  border-color: hsl(var(--border));
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Sidebar item enhanced hover */
+.sidebar-item-enhanced {
+  transition: background-color 150ms ease, color 150ms ease, padding-left 150ms ease;
+}
+
+/* Button hover states */
+.btn-hover {
+  transition: opacity 150ms ease, transform 150ms ease, background-color 150ms ease;
+}
+
+.btn-hover:hover {
+  opacity: 0.9;
+}
+
+.btn-hover:active {
+  transform: scale(0.98);
+}
